@@ -1,0 +1,12 @@
+{
+  "name": "ascii-battleship",
+  "displayName": "ASCII Battleship",
+  "version": "1.6.2",
+  "description": "An ASCII Battleship game built in Java that can be played in the terminal.",
+  "vendor": "allancoding",
+  "copyright": "Allancoding (c) 2026",
+  "mainClass": "asciiBattleship.Ascii_Battleship",
+  "mainJar": "Ascii_Battleship.jar",
+  "icon": "assets/icons/ascii-battleship",
+  "linuxCategory": "Game"
+}

@@ -1,7 +1,7 @@
 # Maintainer: Allan Niles allancoding.dev@gmail.com
 
 pkgname=ascii-battleship
-pkgver=1.4
+pkgver=1.6.1
 pkgrel=1
 pkgdesc="An ASCII Battleship game built in Java that can be played in the terminal."
 url="https://github.com/allancoding/ascii-battleship"

@@ -1,4 +1,5 @@
 package asciiBattleship;
+
 import java.io.Console;
 
 public class ascii {
@@ -69,7 +70,7 @@ public class ascii {
         }
     }
 
-    public static void wait(int milliseconds) throws InterruptedException{
+    public static void wait(int milliseconds) throws InterruptedException {
         Thread.sleep(milliseconds);
     }
 
@@ -88,4 +89,4 @@ public class ascii {
         return string + "";
     }
 }
-    
+

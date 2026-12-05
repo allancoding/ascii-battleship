@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import org.fusesource.jansi.AnsiConsole;
 
 public class Ascii_Battleship {
@@ -30,7 +31,7 @@ public class Ascii_Battleship {
     public static void main(String[] args) {
         AnsiConsole.systemInstall();
         Game.start(true, true);
-        //Game.printBoard(1, false);
+        // Game.printBoard(1, false);
     }
 
     public static class Game {
@@ -72,20 +73,21 @@ public class Ascii_Battleship {
             end();
             ascii.waitForEnter("Press enter to continue to the main menu...");
         }
-    
+
         public static void cheat() {
-            String workingDirectory = System.getProperty("user.dir");
-            String fileName = "cheat.txt";
-            String filePath = workingDirectory + File.separator + fileName;
+            File downloadsDirectory = new File(System.getProperty("user.home"), "Downloads");
+            File cheatFile = new File(downloadsDirectory, "cheat.txt");
             try {
-                try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(new FileOutputStream(filePath), StandardCharsets.UTF_8))) {
+                Files.createDirectories(downloadsDirectory.toPath());
+                try (PrintWriter writer = new PrintWriter(new OutputStreamWriter(new FileOutputStream(cheatFile), StandardCharsets.UTF_8))) {
                     printcheatBoard(writer);
                 }
+                System.out.println("Cheat file saved to " + cheatFile.getAbsolutePath());
             } catch (IOException e) {
                 System.err.println("Error creating/writing the file: " + e.getMessage());
             }
         }
-    
+
         public static void printInstructions() {
             ascii.clear();
             ascii.println(ascii.color.ANSI_BLACK + ascii.color.ANSI_CYAN_BACKGROUND + "Welcome to Battleship!" + ascii.color.ANSI_RESET + " ");
@@ -115,7 +117,7 @@ public class Ascii_Battleship {
             ascii.println(ascii.color.ANSI_GREEN_BACKGROUND + ascii.color.ANSI_BLACK + "Good luck!" + ascii.color.ANSI_RESET + " ");
             ascii.waitForEnter(ascii.color.ANSI_YELLOW_BACKGROUND + ascii.color.ANSI_BLACK + "Press enter to continue..." + ascii.color.ANSI_RESET + " ");
         }
-    
+
         public static void end() {
             if (allcpushipshavebeensunk) {
                 ascii.clear();
@@ -233,7 +235,7 @@ public class Ascii_Battleship {
                 playagain("");
             }
         }
-    
+
         public static void playagain(String error) {
             ascii.clear();
             ascii.println(ascii.color.ANSI_BLACK + ascii.color.ANSI_PURPLE_BACKGROUND + "Do you want to play again?" + ascii.color.ANSI_RESET + " ");
@@ -262,7 +264,7 @@ public class Ascii_Battleship {
                 playagain(ascii.color.ANSI_RED_BACKGROUND + ascii.color.ANSI_BLACK + "Invalid input. Try again." + ascii.color.ANSI_RESET + " ");
             }
         }
-    
+
         public static void reset() {
             gamestart = false;
             allhumanshipsplaced = false;
@@ -277,7 +279,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static void cpuhit() {
             printBoard(0);
             ascii.println(ascii.color.ANSI_BLACK +  ascii.color.ANSI_PURPLE_BACKGROUND + "The computer is thinking..." + ascii.color.ANSI_RESET + " ");
@@ -408,7 +410,7 @@ public class Ascii_Battleship {
             }
             ascii.waitForEnter(ascii.color.ANSI_YELLOW_BACKGROUND + ascii.color.ANSI_BLACK + "Press enter to continue..." + ascii.color.ANSI_RESET + " ");
         }
-    
+
         public static void humanhit(String error) {
             printBoard(1, true);
             ascii.println(ascii.color.ANSI_BLACK +  ascii.color.ANSI_PURPLE_BACKGROUND + "Where do you want to hit?" + ascii.color.ANSI_RESET + " ");
@@ -532,7 +534,7 @@ public class Ascii_Battleship {
             }
             ascii.waitForEnter(ascii.color.ANSI_YELLOW_BACKGROUND + ascii.color.ANSI_BLACK + "Press enter to continue..." + ascii.color.ANSI_RESET + " ");
         }
-    
+
         public static void sinkship(int type, String player) {
             int[][] arrays;
             if (player.equals("human")) {
@@ -551,7 +553,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static boolean checksunk(int type, String player) {
             int[][] arrays;
             if (player.equals("human")) {
@@ -570,7 +572,7 @@ public class Ascii_Battleship {
             }
             return true;
         }
-    
+
         public static void startgame(String error, int start) {
             ascii.clear();
             ascii.println(ascii.color.ANSI_BLACK +  ascii.color.ANSI_PURPLE_BACKGROUND + "Are you ready to start?" + ascii.color.ANSI_RESET + " ");
@@ -637,7 +639,7 @@ public class Ascii_Battleship {
                 ascii.waitForEnter(ascii.color.ANSI_YELLOW_BACKGROUND + ascii.color.ANSI_BLACK + "Press enter to continue..." + ascii.color.ANSI_RESET + " ");
             }
         }
-    
+
         public static void level(String error) {
             ascii.clear();
             ascii.println(ascii.color.ANSI_BLACK + ascii.color.ANSI_CYAN_BACKGROUND + "Please choose a level:" + ascii.color.ANSI_RESET + " ");
@@ -680,7 +682,7 @@ public class Ascii_Battleship {
                 level(ascii.color.ANSI_RED_BACKGROUND + ascii.color.ANSI_BLACK + "Invalid input. Try again." + ascii.color.ANSI_RESET + " ");
             }
         }
-    
+
         public static void humansetships(int type, String error) {
             if (!allhumanshipsplaced) {
                 String start = "";
@@ -729,7 +731,7 @@ public class Ascii_Battleship {
                         humansetships(9, "");
                     }
                 }
-    
+
                 if (type == 9) {
                     ascii.println(ascii.color.ANSI_RED_BACKGROUND + ascii.color.ANSI_BLACK + "Destroyer" + ascii.color.ANSI_RESET + " ");
                     ascii.println("Enter the starting coordinate of the ship (ex. A1):");
@@ -742,7 +744,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static void checkshipplacement() {
             ascii.println(ascii.color.ANSI_BLACK + ascii.color.ANSI_GREEN_BACKGROUND + "You have placed all of your ships!" + ascii.color.ANSI_RESET + " ");
             printBoardLine(22, 3);
@@ -765,7 +767,7 @@ public class Ascii_Battleship {
                 humansetships(10, ascii.color.ANSI_RED_BACKGROUND + ascii.color.ANSI_BLACK + "Invalid input. Try again." + ascii.color.ANSI_RESET + " ");
             }
         }
-    
+
         public static void setships(String start, String dirr, int length, int type) {
             if (!allhumanshipsplaced) {
                 if (!(start.length() == 2 || (start.length() == 3 && start.substring(1, 3).equals("10")))) {
@@ -853,7 +855,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static void cpurandomships() {
             int[] ships = { 5, 4, 3, 3, 2 };
             for (int i = 0; i < ships.length; i++) {
@@ -896,7 +898,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static void printBoardLine(int n, int type, int... sideB) {
             ascii.print(ascii.color.ANSI_BLACK);
             for (int i = 0; i < n; i++) {
@@ -920,7 +922,7 @@ public class Ascii_Battleship {
                         sideBoard(sideB[0], sideB[1]);
                         ascii.println("");
                     } else {
-                        ascii.print(ascii.emDash + "" + ascii.emDash + "" + ascii.table.cross + "" + ascii.emDash);   
+                        ascii.print(ascii.emDash + "" + ascii.emDash + "" + ascii.table.cross + "" + ascii.emDash);
                     }
                 } else if (type == 2) {
                     if (i == 0) {
@@ -943,7 +945,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         private static void printData(int row, int col, int player, boolean hidden) {
             if (row == 0) {
                 if (col == 0) {
@@ -963,7 +965,7 @@ public class Ascii_Battleship {
                 printChar(row, col, player, hidden);
             }
         }
-    
+
         private static void printChar(int row, int col, int player, boolean hidden) {
             int[][] arrays;
             if (player == 0) {
@@ -1059,7 +1061,7 @@ public class Ascii_Battleship {
             }
             ascii.print(shipout + ascii.color.ANSI_BLACK);
         }
-    
+
         private static void printBoard(int player, boolean... hidden) {
             ascii.clear();
             boolean hide = false;
@@ -1110,7 +1112,7 @@ public class Ascii_Battleship {
             // }
             // ascii.print(ascii.color.ANSI_BLACK + ascii.color.ANSI_BLUE_BACKGROUND);
         }
-    
+
         private static void printcheatBoard(PrintWriter writer) {
             ascii.clear();
             writer.println("This is the cheat file for Battleship!");
@@ -1158,7 +1160,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         private static void printcheatData(int row, int col, PrintWriter writer) {
             if (row == 0) {
                 if (col == 0) {
@@ -1190,7 +1192,7 @@ public class Ascii_Battleship {
                 }
             }
         }
-    
+
         public static void printcheatBoardLine(int n, int type, PrintWriter writer) {
             for (int i = 0; i < n; i++) {
                 if (type == 0) {

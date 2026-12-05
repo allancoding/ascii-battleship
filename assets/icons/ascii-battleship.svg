@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <rect width="256" height="256" rx="36" fill="#000000"/>
+  <rect x="25" y="25" width="206" height="206" rx="18" fill="#050805" stroke="#22c55e" stroke-width="4"/>
+  <path d="M27 67h202" stroke="#14532d" stroke-width="3"/>
+  <circle cx="44" cy="47" r="5" fill="#fb7185"/>
+  <circle cx="61" cy="47" r="5" fill="#fbbf24"/>
+  <circle cx="78" cy="47" r="5" fill="#34d399"/>
+  <text x="45" y="96" fill="#4ade80" font-family="monospace" font-size="17" font-weight="bold">&gt; BATTLESHIP</text>
+  <g fill="#86efac" font-family="monospace" font-size="10" font-weight="bold">
+    <text x="86.5" y="114" text-anchor="middle">A</text>
+    <text x="119.5" y="114" text-anchor="middle">B</text>
+    <text x="152.5" y="114" text-anchor="middle">C</text>
+    <text x="185.5" y="114" text-anchor="middle">D</text>
+    <text x="57" y="133">1</text>
+    <text x="57" y="154">2</text>
+    <text x="57" y="175">3</text>
+    <text x="57" y="196">4</text>
+  </g>
+  <g fill="none" stroke="#14532d" stroke-width="1.5">
+    <path d="M70 119h132M70 140h132M70 161h132M70 182h132M70 203h132"/>
+    <path d="M70 119v84M103 119v84M136 119v84M169 119v84M202 119v84"/>
+  </g>
+  <g fill="#38bdf8" font-family="monospace" font-size="12" font-weight="bold">
+    <text x="86.5" y="134" text-anchor="middle">~</text>
+    <text x="119.5" y="134" text-anchor="middle">~</text>
+    <text x="185.5" y="134" text-anchor="middle">~</text>
+    <text x="86.5" y="155" text-anchor="middle">~</text>
+    <text x="119.5" y="155" text-anchor="middle">~</text>
+    <text x="185.5" y="155" text-anchor="middle">~</text>
+    <text x="86.5" y="176" text-anchor="middle">~</text>
+    <text x="119.5" y="176" text-anchor="middle">~</text>
+    <text x="185.5" y="176" text-anchor="middle" fill="#fb7185">X</text>
+    <text x="86.5" y="197" text-anchor="middle">~</text>
+    <text x="119.5" y="197" text-anchor="middle">~</text>
+    <text x="185.5" y="197" text-anchor="middle">~</text>
+  </g>
+  <path d="M152.5 123 160.5 142V179Q160.5 188 158 194L157 198H148L147 194Q144.5 188 144.5 179V142Z" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+  <g fill="#164e63" stroke="#a5f3fc" stroke-width="1.5">
+    <rect x="148.5" y="145" width="8" height="7" rx="2"/>
+    <rect x="148.5" y="165" width="8" height="7" rx="2"/>
+    <rect x="149.5" y="185.5" width="6" height="6" rx="2"/>
+  </g>
+  <g fill="none" stroke="#e0f2fe" stroke-linecap="round" stroke-width="1.5">
+    <path d="M150.5 145v-5m4 5v-5"/>
+    <path d="M150.5 165v-5m4 5v-5"/>
+    <path d="M151 185.5v-4m3 4v-4"/>
+  </g>
+  <text x="45" y="220" fill="#e2e8f0" font-family="monospace" font-size="12" font-weight="bold">&gt; FIRE: D3_</text>
+</svg>

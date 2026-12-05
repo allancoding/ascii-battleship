@@ -1,20 +1,24 @@
 # Ascii Battleship Game
-A ascii battleship game built in Java that can be played in the terminal.
+An ASCII Battleship game built in Java that can be played in the terminal.
 
 ## Usage:
 
 ```bash
-java -jar Ascii-Battleship.jar
+java -jar Ascii_Battleship.jar
 ```
 
-## Run on Windows:
+## Build native packages
 
-Just run the exe!
+Build on the target operating system. Python 3 and JDK 17 or newer are required.
 
-## Install on Linux:
+- **Windows:** Install WiX Toolset 3 or newer and run `python package.py`. Output: `dist\windows`.
+- **Linux:** Install `appimagetool` and run `python3 package.py`. Output: `dist/linux`.
+- **macOS:** Run `python3 package.py`. Output: `dist/macos`.
 
-Aur: https://aur.archlinux.org/packages/ascii-battleship
+## Install on Linux with the AUR
 
 ```bash
 yay -S ascii-battleship
 ```
+
+Package page: https://aur.archlinux.org/packages/ascii-battleship
